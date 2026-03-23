@@ -1,0 +1,183 @@
+@use "../../../style/button.scss";
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.auth-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    padding-top: calc(80px + var(--space-6));
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10);
+    box-shadow: var(--shadow-lg);
+
+    &__header {
+        text-align: center;
+        margin-bottom: var(--space-8);
+
+        h1 {
+            font-size: 24px;
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-2);
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+    }
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    label {
+        font-size: 13px;
+        font-weight: var(--font-weight-medium);
+        color: var(--color-text-secondary);
+        letter-spacing: -0.01em;
+    }
+
+    input {
+        width: 100%;
+        padding: var(--space-4);
+        font-size: 15px;
+        color: var(--color-text-primary);
+        background: var(--color-bg-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        outline: none;
+        transition: all var(--transition-fast);
+
+        &::placeholder {
+            color: var(--color-text-tertiary);
+        }
+
+        &:hover {
+            border-color: var(--color-border-hover);
+        }
+
+        &:focus {
+            border-color: var(--color-accent);
+            background: var(--color-bg-elevated);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+        }
+    }
+
+    &.focused input {
+        border-color: var(--color-accent);
+        background: var(--color-bg-elevated);
+    }
+}
+
+.auth-submit {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: 15px;
+    font-weight: var(--font-weight-semibold);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--color-border);
+    }
+
+    span {
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: var(--font-weight-medium);
+    }
+}
+
+.google-button {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+
+    &:hover {
+        background: var(--color-bg-secondary);
+        border-color: var(--color-border-hover);
+    }
+}
+
+.auth-footer {
+    margin-top: var(--space-8);
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.auth-link {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+        opacity: 0.8;
+    }
+}
+
+.auth-loading {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__spinner {
+        width: 32px;
+        height: 32px;
+        border: 2px solid var(--color-border);
+        border-top-color: var(--color-accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
