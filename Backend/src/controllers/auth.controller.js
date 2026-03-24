@@ -42,10 +42,11 @@ async function registerUserController(req, res) {
         { expiresIn: "1d" }
     )
 
+    const isDeployed = process.env.NODE_ENV === "production" || !!process.env.CLIENT_URL;
     const cookieOptions = {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+        secure: isDeployed,
+        sameSite: isDeployed ? "none" : "lax"
     }
 
     res.cookie("token", token, cookieOptions)
@@ -94,10 +95,11 @@ async function loginUserController(req, res) {
         { expiresIn: "1d" }
     )
 
+    const isDeployed = process.env.NODE_ENV === "production" || !!process.env.CLIENT_URL;
     const cookieOptions = {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+        secure: isDeployed,
+        sameSite: isDeployed ? "none" : "lax"
     }
 
     res.cookie("token", token, cookieOptions)
@@ -124,10 +126,11 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
+    const isDeployed = process.env.NODE_ENV === "production" || !!process.env.CLIENT_URL;
     const cookieOptions = {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+        secure: isDeployed,
+        sameSite: isDeployed ? "none" : "lax"
     }
 
     res.clearCookie("token", cookieOptions)
