@@ -27,6 +27,7 @@ This guide provides step-by-step instructions on how to deploy your "Interview A
     *   `MONGO_URI`: `mongodb+srv://...`
     *   `JWT_SECRET`: `KEY-FOR-PROJECT`
     *   `GOOGLE_GENAI_API_KEY`: `AIza...`
+    *   `NODE_ENV`: `production` (Required for secure cross-origin cookies)
     *   *(Optional for now) We will also add a `CLIENT_URL` later, but first, we need the frontend URL.*
 6.  Click **"Create Web Service"**. Render will start building and deploying your backend.
 7.  Once deployed, copy the **Render URL** (e.g., `https://interview-ai-backend.onrender.com`). You will need this for the frontend!
